@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /*
+    Design tokens (RGB channels) – tuned to closely match the reference palette.
+    Use with Tailwind color helpers: rgb(var(--color-primary) / <alpha-value>)
+  */
+  --color-primary: 245 142 24; /* warm orange */
+  --color-accent: 255 212 21; /* golden yellow */
+  --color-bg: 255 252 248; /* warm off-white */
+  --color-text: 17 24 39; /* near-black */
+}
+
+.dark {
+  --color-bg: 18 18 18;
+  --color-text: 255 255 255;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: rgb(var(--color-bg));
+  color: rgb(var(--color-text));
+}
+
+@layer components {
+  /* Primary pill CTA used throughout the site */
+  .apple-button {
+    @apply inline-flex items-center justify-center rounded-full px-8 py-3 font-semibold text-black transition-all duration-300;
+    background-image: linear-gradient(to right, #ffd415, #f58e18);
+    filter: drop-shadow(0 0 15px rgba(255, 212, 21, 0.2));
+  }
+
+  .apple-button:hover {
+    filter: drop-shadow(0 0 25px rgba(255, 212, 21, 0.35));
+  }
+
+  .apple-button:focus-visible {
+    outline: 2px solid rgba(255, 212, 21, 0.7);
+    outline-offset: 3px;
+  }
+
+  /* Reusable hover micro-interaction for cards */
+  .hover-lift {
+    @apply transition-all duration-300;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-0.5rem);
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  }
+}
+
+/* Make anchor targets land below the sticky header */
+section[id] {
+  scroll-margin-top: 96px;
+}
